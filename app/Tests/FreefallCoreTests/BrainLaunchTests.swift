@@ -17,11 +17,11 @@ import Testing
     }
 
     @Test func cloudProviderKeepsItsOwnKeyAndDisclosesTheRecipient() {
-        #expect(BrainLaunch.spec(provider: "Ollama Cloud", model: "") == "ollama-cloud:gemma4:31b")
+        #expect(BrainLaunch.spec(provider: "Ollama Cloud", model: "") == "ollama-cloud:deepseek-v4.1-flash:1214")
         #expect(BrainLaunch.brainKeyAccounts(provider: "Ollama Cloud", liveProvider: "")
             == ["OLLAMA_CLOUD_API_KEY", "OPENAI_API_KEY"])
         #expect(!BrainLaunch.brainKeyAccounts(provider: "Local", liveProvider: "").contains("OLLAMA_CLOUD_API_KEY"))
-        #expect(Disclosure.recipient(spec: "ollama-cloud:gemma4:31b") == "Ollama Cloud")
+        #expect(Disclosure.recipient(spec: "ollama-cloud:deepseek-v4.1-flash:1214") == "Ollama Cloud")
         #expect(Disclosure.recipient(spec: "ollama:llava") == nil)
     }
 
