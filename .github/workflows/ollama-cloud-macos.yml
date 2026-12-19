@@ -1,0 +1,35 @@
+name: Freefall Ollama Cloud macOS
+
+on:
+  push:
+    branches: [ollama-cloud]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  dmg:
+    if: github.repository == 'alphan3231/freefall' && github.ref == 'refs/heads/ollama-cloud'
+    runs-on: macos-26
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Build and verify the self-contained DMG
+        run: |
+          test "$(uname -m)" = arm64
+          scripts/build_dmg.sh --check
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: Freefall-Ollama-Cloud-macOS-arm64
+          path: |
+            dist/Freefall.dmg
+            dist/SHA256SUMS
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
